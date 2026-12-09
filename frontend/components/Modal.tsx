@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, type ReactNode } from 'react';
 
-export default function Modal({ title, onClose, children }: {
+export default function Modal({ title, onClose, children, wide }: {
   title: string;
-  onClose: () => void;
+  onClose?: () => void;
+  wide?: boolean;
   children: ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -18,16 +19,16 @@ export default function Modal({ title, onClose, children }: {
   return (
     <dialog
       ref={dialog}
-      className="modal"
+      className={wide ? "modal modal-wide" : "modal"}
       aria-labelledby="modal-title"
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        onClose?.();
       }}
     >
       <div className="modal-header">
         <h2 id="modal-title">{title}</h2>
-        <button className="icon-button" type="button" aria-label="Fechar" onClick={onClose}>×</button>
+        {onClose && <button className="icon-button" type="button" aria-label="Fechar" onClick={onClose}>×</button>}
       </div>
       {children}
     </dialog>

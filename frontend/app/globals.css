@@ -199,3 +199,22 @@ input:focus, textarea:focus { border-color: var(--green); outline: 1px solid var
 @media (max-width: 420px) {
   .details { grid-template-columns: 1fr; }
 }
+
+.admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.admin-toolbar { margin-bottom: 16px; }
+.admin-toolbar label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 650; }
+.admin-toolbar select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+.admin-table-scroll { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; text-align: left; }
+.admin-table thead { background: var(--background); }
+.admin-table th, .admin-table td { border-bottom: 1px solid var(--line); padding: 10px 12px; }
+.admin-table .badge { white-space: nowrap; }
+.admin-pagination { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; }
+.modal-wide { width: min(760px, calc(100% - 32px)); }
+.admin-section { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
+.admin-section h3 { font-size: 1rem; }
+.admin-section .form-grid, .admin-section > .admin-actions { margin-top: 10px; }
+.admin-section .file-picker:has(input:disabled) { opacity: .6; }
+@media (max-width: 540px) {
+  .admin-section .file-list li { align-items: flex-start; flex-direction: column; }
+}

@@ -60,10 +60,14 @@ export async function downloadAttachment(code: string, accessToken: string, atta
   const response = await request(`/${encodeURIComponent(code)}/attachments/${encodeURIComponent(attachment.id)}`, {
     headers: { 'x-access-token': accessToken },
   });
+  await saveDownload(response, attachment.fileName);
+}
+
+export async function saveDownload(response: Response, fileName: string) {
   const url = URL.createObjectURL(await response.blob());
   const link = document.createElement('a');
   link.href = url;
-  link.download = attachment.fileName;
+  link.download = fileName;
   document.body.append(link);
   link.click();
   link.remove();
@@ -75,3 +79,10 @@ export function formatSize(bytes: number) {
   const unit = bytes >= 1024 ** 2 ? 'MB' : 'KB';
   return `${size.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} ${unit}`;
 }
+
+export const statusLabels: Record<RequestStatus, string> = {
+  PENDING: 'Pendente',
+  UNDER_REVIEW: 'Em análise',
+  APPROVED: 'Aprovada',
+  CANCELLED: 'Cancelada',
+};
