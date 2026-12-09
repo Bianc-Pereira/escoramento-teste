@@ -1,6 +1,6 @@
 # Solicitação de locação de equipamentos
 
-Na Etapa 1, o backend Express inicializa o banco MongoDB e disponibiliza o endpoint `GET /health`. O frontend Next.js com TypeScript está preparado para receber as telas na Etapa 2.
+O Portal do Cliente permite enviar solicitações de locação com anexos, consultar o status com código e token de acesso e baixar os arquivos enviados.
 
 ## Preparar o projeto
 
@@ -10,9 +10,10 @@ Use Node.js 24 com npm. No PowerShell, a partir da raiz do projeto, execute os c
 npm.cmd ci
 npm.cmd --prefix frontend ci
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+if (-not (Test-Path frontend/.env)) { Copy-Item frontend/.env.example frontend/.env }
 ```
 
-A configuração local usa `mongodb://127.0.0.1:27017/escoramento`, a porta `3001` no backend e a pasta privada `./uploads`. Se usar outro servidor MongoDB, ajuste `MONGODB_URI` no `.env`.
+A configuração local usa `mongodb://127.0.0.1:27017/escoramento`, a porta `3001` no backend e a pasta privada `./uploads`. Se usar outro servidor MongoDB, ajuste `MONGODB_URI` no `.env`. Se mudar o endereço do backend, ajuste `NEXT_PUBLIC_API_URL` em `frontend/.env`. Se mudar o endereço do frontend, ajuste `CORS_ORIGIN` no `.env` da raiz. Reinicie os processos após alterar as variáveis.
 
 ## Iniciar o MongoDB
 
@@ -61,6 +62,19 @@ Para visualizar a coleção, abra o Compass, clique em **Add new connection** e 
 
 ## Rodar o frontend
 
-Na raiz, execute `npm.cmd --prefix frontend run dev`. O Next.js usa a porta `3000` por padrão. A rota inicial ainda não existe nesta etapa, então a página de entrada retorna `404`.
+Com o backend rodando, abra outro terminal na raiz do projeto e execute:
 
-Para validar a compilação, execute `npm.cmd --prefix frontend run build`.
+```powershell
+npm.cmd --prefix frontend run dev
+```
+
+Abra [o portal em localhost:3000](http://localhost:3000). Se a porta local estiver ocupada, libere-a ou ajuste `CORS_ORIGIN` para a porta usada pelo Next.js.
+
+## Testar envio, consulta e download
+
+1. Preencha os quatro campos obrigatórios. Para testar o download, selecione um PDF, PNG ou JPEG de até 10 MB. É possível enviar até cinco arquivos.
+2. Clique em **Enviar Solicitação**. Copie o **Código** e o **Token de Acesso** do modal antes de fechá-lo. O token é exibido uma vez.
+3. Clique em **Consultar Solicitação**, cole o código e o token, e clique em **Consultar**. O resultado deve mostrar o status **Pendente**, as datas, os dados informados e os anexos.
+4. Ao lado de um anexo, clique em **Baixar** para testar o download autenticado.
+
+Para validar a compilação do frontend, execute `npm.cmd --prefix frontend run build`.

@@ -5,6 +5,7 @@ const { deleteFile } = require('./storageService');
 
 const uploadAttachments = multer({
   storage: multer.memoryStorage(),
+  defParamCharset: 'utf8',
   limits: { files: MAX_FILES, fileSize: MAX_FILE_SIZE },
 }).array('attachments', MAX_FILES);
 
