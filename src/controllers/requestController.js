@@ -4,21 +4,10 @@ const { createRequestAccess, hashAccessToken } = require('../utils/requestAccess
 const { validateFile } = require('../utils/fileValidator');
 const { saveFile, deleteFile, getFilePath } = require('../services/storageService');
 
+const { readText, validateFields } = require('../utils/requestFields');
+const { attachmentId, publicAttachment } = require('../services/attachmentService');
+
 const unavailable = 'Solicitação não encontrada ou token inválido';
-
-function readText(value) {
-  return typeof value === 'string' ? value.trim() : '';
-}
-
-// A Etapa 1 não atribuía _id aos anexos. A chave gera um ID público estável.
-function attachmentId({ storageKey }) {
-  return hashAccessToken(storageKey);
-}
-
-function publicAttachment(attachment) {
-  const { fileName, mimeType, size, uploadedAt } = attachment;
-  return { id: attachmentId(attachment), fileName, mimeType, size, uploadedAt };
-}
 
 async function findAuthorizedRequest(code, accessToken) {
   const request = await Request.findOne({ code: code.toUpperCase() }).select('+accessTokenHash').lean();
@@ -30,21 +19,8 @@ async function findAuthorizedRequest(code, accessToken) {
 }
 
 async function createRequest(req, res) {
-  const { name, email, phone, description } = req.body || {};
-  const fields = {
-    name: readText(name),
-    email: readText(email),
-    phone: readText(phone),
-    description: readText(description),
-  };
-
-  if (Object.values(fields).some((field) => !field)) {
-    return res.status(400).json({ error: 'Preencha nome, e-mail, telefone e descrição.' });
-  }
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
-    return res.status(400).json({ error: 'Informe um e-mail válido.' });
-  }
+  const { fields, error } = validateFields(req.body || {});
+  if (error) return res.status(400).json({ error });
 
   const files = req.files || [];
   for (const file of files) {

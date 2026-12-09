@@ -1,15 +1,8 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { downloadAttachment, formatSize, lookupRequest, type Attachment, type RequestDetails } from '../lib/requests';
+import { downloadAttachment, formatSize, lookupRequest, statusLabels, type Attachment, type RequestDetails } from '../lib/requests';
 import Modal from './Modal';
-
-const statusLabels = {
-  PENDING: 'Pendente',
-  UNDER_REVIEW: 'Em análise',
-  APPROVED: 'Aprovada',
-  CANCELLED: 'Cancelada',
-};
 
 const dateFormat = new Intl.DateTimeFormat('pt-BR', {
   dateStyle: 'short',

@@ -3,9 +3,13 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 const requestRoutes = require('./routes/requestRoutes');
 
+const adminAuth = require('./middlewares/adminAuth');
+const adminRoutes = require('./routes/adminRoutes');
+
 const app = express();
 
 app.use(cors({ origin: process.env.CORS_ORIGIN || 'http://localhost:3000' }));
+app.use('/api/admin', adminAuth, express.json(), adminRoutes);
 app.use(express.json());
 
 app.get('/health', async (_req, res) => {
